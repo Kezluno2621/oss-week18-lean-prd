@@ -34,3 +34,11 @@
 | 학생 검토 및 검증 | 검토 메모가 비어 있었고 검증은 FAIL 0 · WARN 1 · ok 13이었다. | 사용자 메시지에 근거한 채택 결정을 검토 메모에 추가했다. Python 3.12에서 `validate_prd.py docs/prd --strict`를 실행한 결과는 FAIL 0 · WARN 0 · ok 13, 종료 코드 0이었다. [실제 출력](prd/VALIDATION.txt) |
 
 1인·0원·2주 이내 Wizard of Oz 범위와 M1의 유효 표본 5건 중 착수 3건 이상 통과, 1건 이하 실패, 2건 재실험 검토 기준을 그대로 적용했다.
+
+## cycle 실행 · 2026-12-12
+
+- **실행 환경** — Codex (Windows). 프로젝트 로컬 Skill의 `cycle` 지침과 BML 참조 문서를 읽고 수동으로 적용했다. Claude Code 또는 슬래시 명령은 실행하지 않았다.
+- **입력·증빙** — v0.2 PRD, 커밋 `83bf73a`의 [가상 실험 증빙](../experiments/cycle-1/README.md), 사용자가 승인한 H1 / E1 / M1의 Persevere 결정. Python으로 가상 CSV의 집계를 재현했고 저장된 출력과 일치했다.
+- **판정** — 가상 양식 로직과 집계 수준의 절차 재현을 완료했다. 별도 시나리오 판정은 3/5(60%)로 사전 통과선 3/5에 도달했다. 실제 브라우저 렌더링과 기본 폼 동작은 미확인이고, H1 실제 고객 검증과 Pivot/Kill 판단에 사용할 실제 데이터는 아직 없다.
+- **반영** — Cycle 0과 학생 검토 메모를 보존하고 [Cycle 1](prd/11-bml-log.md)을 추가했다. 가상 E1을 완료로, 실제 E2는 준비 중으로 표시했다. E2 응답에서 추천 적절성, 일정 제약, 자료 접근 제약을 분리했다. 전체 PRD 버전을 0.3으로 맞추고 사전 임계값과 수동 MVP 범위를 유지했다.
+- **검증** — Python 3.12에서 `validate_prd.py docs/prd --strict` 결과 FAIL 0 · WARN 0 · ok 13, 종료 코드 0. [최종 출력](prd/VALIDATION.txt)을 다시 저장했다.
