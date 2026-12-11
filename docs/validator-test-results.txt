@@ -1,0 +1,14 @@
+Python 3.12.14
+Scope: temporary synthetic validator fixtures; no product PRD or user experiment.
+PASS all 11 original rule implementations unchanged; 2 custom rules registered.
+PASS Skill structure: 77 body lines, zero TODOs, 12 output names, no hardcoded product.
+PASS .github starter files present; docs/prd contains only starter README.
+PASS M1 / M2 | [experiment-metrics] 06 §3 지표 정의 검사 완료
+PASS M1 / M9 | [experiment-metrics] 06 §3: 05 §2에 정의되지 않은 지표: M9
+PASS M10 | [experiment-metrics] 06 §3: 05 §2에 정의되지 않은 지표: M10
+PASS exact MS0-MS3 | [milestone-ids] 09 §2 MS0~MS3 검사 완료
+PASS duplicate MS2 | [milestone-ids] 09 §2: MS0~MS3 각 1개 필요 — 발견: MS0, MS1, MS2, MS2
+PASS missing MS3 | [milestone-ids] 09 §2: MS0~MS3 각 1개 필요 — 발견: MS0, MS1, MS2
+PASS extra MS4 | [milestone-ids] 09 §2: MS0~MS3 각 1개 필요 — 발견: MS0, MS1, MS2, MS3, MS4
+PASS extra MS10 | [milestone-ids] 09 §2: MS0~MS3 각 1개 필요 — 발견: MS0, MS1, MS2, MS3, MS10
+Result: 8/8 custom-rule cases passed.
