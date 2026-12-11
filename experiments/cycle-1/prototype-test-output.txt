@@ -1,0 +1,22 @@
+Node.js v20.18.0 · 모의 DOM · 실제 브라우저 렌더링 미확인
+Node.js 양식 로직 검증 · 가상 데이터만 사용
+PASS 과제 입력 2행
+PASS 누락 입력을 차단
+PASS 0분 차단
+PASS SIM-01 입력 전달
+PASS SIM-01 빈 추천 이유 차단
+PASS SIM-01 수동 추천·이유 표시
+PASS SIM-03 입력 전달
+PASS SIM-03 빈 추천 이유 차단
+PASS SIM-03 수동 추천·이유 표시
+PASS SIM-04 입력 전달
+PASS SIM-04 빈 추천 이유 차단
+PASS SIM-04 수동 추천·이유 표시
+PASS SIM-05 입력 전달
+PASS SIM-05 빈 추천 이유 차단
+PASS SIM-05 수동 추천·이유 표시
+PASS SIM-02 입력 전달
+PASS SIM-02 빈 추천 이유 차단
+PASS SIM-02 수동 추천·이유 표시
+PASS 입력 수정 시 이전 추천 무효화
+결과: 19/19 통과

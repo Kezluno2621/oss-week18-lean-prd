@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFirst · E1 가상 실험</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f6f5; color: #142722; font: 1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 54rem; margin: auto; padding: 2rem 1rem; }
+  h1, h2, p { margin: 0 0 .7rem; }
+  .notice { color: #215747; }
+  section { background: #fff; border: 1px solid #ccdcd6; border-radius: .85rem; padding: 1.2rem; margin-top: 1rem; }
+  fieldset { border: 1px solid #ccdcd6; border-radius: .5rem; margin: .6rem 0; padding: .7rem; }
+  .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .6rem; }
+  label { display: block; }
+  input, select, textarea { font: inherit; width: 100%; padding: .4rem; color: inherit; background: #fff; border: 1px solid #6e857d; border-radius: .35rem; }
+  button { font: inherit; font-weight: 650; padding: .45rem .8rem; margin: .35rem .3rem .35rem 0; border: 1px solid #175440; border-radius: .4rem; color: #175440; background: #fff; }
+  button[type=submit] { background: #175440; color: #fff; }
+  :focus-visible { outline: 3px solid #a35100; outline-offset: 2px; }
+  output { display: block; white-space: pre-wrap; background: #e7f4ed; padding: 1rem; margin-top: .6rem; border-radius: .4rem; }
+  output:empty { display: none; }
+  @media (max-width: 36rem) { .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>TaskFirst</h1>
+  <p class="notice">E1 가상 실험용 · 입력과 추천은 이 화면에서만 처리합니다.</p>
+  <section>
+    <h2>과제 입력</h2>
+    <p>과제 2개 이상을 입력하세요. 마감일은 해당 날짜의 23:59(서울)로 계산합니다.</p>
+    <form id="tasks-form">
+      <div id="task-list"></div>
+      <button id="add-task" type="button">과제 추가</button>
+      <button type="submit">운영자에게 입력 전달</button>
+    </form>
+  </section>
+  <section id="operator" hidden>
+    <h2>운영자 추천</h2>
+    <p>기준 시각부터 마감까지 남은 분에서 예상 소요 시간을 빼세요. 여유가 가장 작은 과제를 고릅니다. 여유가 같으면 더 이른 마감, 마감도 같으면 입력 순서를 적용합니다.</p>
+    <ol id="summary"></ol>
+    <form id="recommendation-form">
+      <label>우선순위 과제 <select id="choice" required></select></label>
+      <label>추천 이유 한 줄 <input id="reason" required maxlength="160"></label>
+      <button type="submit">추천 표시</button>
+    </form>
+    <output id="result" aria-live="polite"></output>
+  </section>
+</main>
+<template id="task-template">
+  <fieldset>
+    <legend></legend>
+    <div class="fields">
+      <label>과제명 <input name="title" maxlength="100" required></label>
+      <label>마감일 <input name="due" type="date" required></label>
+      <label>예상 소요 시간 (분) <input name="minutes" type="number" min="1" step="1" required></label>
+    </div>
+  </fieldset>
+</template>
+<script>
+  const taskForm = document.querySelector("#tasks-form");
+  const taskList = document.querySelector("#task-list");
+  const template = document.querySelector("#task-template");
+  const operator = document.querySelector("#operator");
+  const summary = document.querySelector("#summary");
+  const recommendationForm = document.querySelector("#recommendation-form");
+  const choice = document.querySelector("#choice");
+  const reason = document.querySelector("#reason");
+  const result = document.querySelector("#result");
+  let tasks = [];
+
+  function addTask() {
+    const row = template.content.cloneNode(true);
+    row.querySelector("legend").textContent = "과제 " + (taskList.children.length + 1);
+    taskList.append(row);
+  }
+
+  function invalidateRecommendation() {
+    operator.hidden = true;
+    result.textContent = "";
+  }
+
+  addTask();
+  addTask();
+  document.querySelector("#add-task").addEventListener("click", () => {
+    addTask();
+    invalidateRecommendation();
+  });
+  taskForm.addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    invalidateRecommendation();
+  });
+  taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    for (const field of taskList.querySelectorAll('[name="title"]')) {
+      field.setCustomValidity(field.value.trim() ? "" : "과제명을 입력하세요.");
+    }
+    if (!taskForm.reportValidity()) return;
+    tasks = Array.from(taskList.children, (row) => ({
+      title: row.querySelector('[name="title"]').value.trim(),
+      due: row.querySelector('[name="due"]').value,
+      minutes: Number(row.querySelector('[name="minutes"]').value),
+    }));
+    summary.replaceChildren();
+    choice.replaceChildren(new Option("과제를 선택하세요", ""));
+    tasks.forEach((task, index) => {
+      const label = (index + 1) + ". " + task.title + " · " + task.due + " · " + task.minutes + "분";
+      const item = document.createElement("li");
+      item.textContent = task.title + " · " + task.due + " · " + task.minutes + "분";
+      summary.append(item);
+      choice.add(new Option(label, String(index)));
+    });
+    recommendationForm.reset();
+    reason.setCustomValidity("");
+    result.textContent = "";
+    operator.hidden = false;
+    choice.focus();
+  });
+  recommendationForm.addEventListener("input", () => {
+    reason.setCustomValidity("");
+    result.textContent = "";
+  });
+  recommendationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    reason.setCustomValidity(reason.value.trim() ? "" : "추천 이유를 입력하세요.");
+    if (!recommendationForm.reportValidity()) return;
+    result.textContent = "가상 실험 · 수동 추천\n먼저 시작할 과제: " +
+      tasks[Number(choice.value)].title + "\n이유: " + reason.value.trim();
+  });
+</script>
+</body>
+</html>
