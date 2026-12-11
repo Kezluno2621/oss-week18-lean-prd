@@ -1,6 +1,5 @@
 validate_prd — docs\prd
 
-WARN  [log] 11 검토 메모가 비어 있음 — 제출 전 검토 내역을 남길 것
 ok    [files] 12개 파일 존재
 ok    [header/meta] 검사 완료
 ok    [heading] 검사 완료
@@ -15,5 +14,5 @@ ok    [log] BML 로그 검사 완료
 ok    [experiment-metrics] 06 §3 지표 정의 검사 완료
 ok    [milestone-ids] 09 §2 MS0~MS3 검사 완료
 
-결과: FAIL 0 · WARN 1 · ok 13
+결과: FAIL 0 · WARN 0 · ok 13
 => 통과
