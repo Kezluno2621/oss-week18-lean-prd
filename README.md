@@ -45,4 +45,4 @@ H1 / E1의 **가상 M1은 3/5(60%)**로 사전 통과선인 3/5 이상에 도달
 
 - [실험 결과와 재현 방법](experiments/cycle-1/README.md) · [가상 CSV](experiments/cycle-1/simulated-participants.csv)
 - [Python 집계 출력](experiments/cycle-1/measure-output.txt) · [양식 로직 테스트 출력](experiments/cycle-1/prototype-test-output.txt)
-- [회고 초안](RETROSPECTIVE.md)
+- [과제 회고](RETROSPECTIVE.md)
